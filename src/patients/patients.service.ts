@@ -1,0 +1,48 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import {
+  ParsedIdentifier,
+  ParsedPatient,
+} from '../ingestion/adapters/profile.adapter';
+import { Patient } from './entities/patient.entity';
+import { PatientIdentifier } from './entities/patient-identifier.entity';
+
+/**
+ * Owns the anchor Patient and its cross-facility identity map (catalog I1).
+ * Every source attaches to this internal id (VTR-00471) via patient_identifier
+ * rather than trusting a facility MRN.
+ */
+@Injectable()
+export class PatientsService {
+  constructor(
+    @InjectRepository(Patient)
+    private readonly patients: Repository<Patient>,
+    @InjectRepository(PatientIdentifier)
+    private readonly identifiers: Repository<PatientIdentifier>,
+  ) {}
+
+  /** Upsert the patient (by internalId) and seed its facility MRNs. Idempotent. */
+  async upsertFromProfile(
+    patient: ParsedPatient,
+    identifiers: ParsedIdentifier[],
+  ): Promise<Patient> {
+    await this.patients.upsert(patient, { conflictPaths: ['internalId'] });
+    const saved = await this.patients.findOneByOrFail({
+      internalId: patient.internalId,
+    });
+
+    for (const identifier of identifiers) {
+      await this.identifiers.upsert(
+        {
+          patientId: saved.id,
+          facility: identifier.facility,
+          mrn: identifier.mrn,
+        },
+        { conflictPaths: ['facility', 'mrn'] },
+      );
+    }
+
+    return saved;
+  }
+}
