@@ -7,6 +7,7 @@ import { PatientsModule } from '../patients/patients.module';
 import { ReferenceModule } from '../reference/reference.module';
 import { AdapterRegistry } from './adapter-registry';
 import { IngestionService } from './ingestion.service';
+import { AppleHealthAdapter } from './adapters/apple-health.adapter';
 import { ManualEntriesAdapter } from './adapters/manual-entries.adapter';
 import { ProfileAdapter } from './adapters/profile.adapter';
 
@@ -26,12 +27,14 @@ import { ProfileAdapter } from './adapters/profile.adapter';
     IngestionService,
     ProfileAdapter,
     ManualEntriesAdapter,
+    AppleHealthAdapter,
   ],
   exports: [
     AdapterRegistry,
     IngestionService,
     ProfileAdapter,
     ManualEntriesAdapter,
+    AppleHealthAdapter,
   ],
 })
 export class IngestionModule {}
