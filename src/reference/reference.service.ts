@@ -47,4 +47,11 @@ export class ReferenceService {
       profile.careTeam.map((m) => ({ ...m, patientId })),
     );
   }
+
+  /** Reads the patient's medication schedule (e.g. to match doses taken). */
+  async getMedicationSchedules(
+    patientId: string,
+  ): Promise<MedicationSchedule[]> {
+    return this.medications.find({ where: { patientId } });
+  }
 }

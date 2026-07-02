@@ -45,4 +45,9 @@ export class PatientsService {
 
     return saved;
   }
+
+  /** Resolves the anchor Patient by its internal id (e.g. VTR-00471). */
+  async getByInternalId(internalId: string): Promise<Patient> {
+    return this.patients.findOneByOrFail({ internalId });
+  }
 }
