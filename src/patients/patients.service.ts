@@ -50,4 +50,13 @@ export class PatientsService {
   async getByInternalId(internalId: string): Promise<Patient> {
     return this.patients.findOneByOrFail({ internalId });
   }
+
+  /** Resolves the anchor Patient via the identity map (facility MRN -> internal id). */
+  async getByFacilityMrn(facility: string, mrn: string): Promise<Patient> {
+    const identifier = await this.identifiers.findOneByOrFail({
+      facility,
+      mrn,
+    });
+    return this.patients.findOneByOrFail({ id: identifier.patientId });
+  }
 }
