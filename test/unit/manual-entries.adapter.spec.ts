@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import {
+  ManualEntriesAdapter,
   matchMedicationToSchedule,
   parseManualEntries,
   splitMedicationString,
@@ -121,5 +122,94 @@ describe('matchMedicationToSchedule', () => {
       schedules,
     );
     expect(match).toBeNull();
+  });
+});
+
+describe('ManualEntriesAdapter.ingest', () => {
+  function fakePatientsService() {
+    return { getByInternalId: jest.fn(async () => ({ id: 'patient-1' })) };
+  }
+
+  function fakeReferenceService() {
+    return {
+      getMedicationSchedules: jest.fn(async () => [
+        { id: 'amlodipine', name: 'Amlodipine', dose: '10mg' },
+        { id: 'losartan', name: 'Losartan', dose: '100mg' },
+        { id: 'metformin', name: 'Metformin', dose: '1000mg' },
+        { id: 'atorvastatin', name: 'Atorvastatin', dose: '20mg' },
+        { id: 'salbutamol', name: 'Salbutamol Inhaler', dose: '100mcg/puff' },
+      ]),
+    };
+  }
+
+  function fakeRepo() {
+    const rows = new Map<string, unknown>();
+    return {
+      rows,
+      upsert: jest.fn(async (entity: { dedupeKey: string }) => {
+        rows.set(entity.dedupeKey, entity);
+        return { identifiers: [], generatedMaps: [], raw: [] };
+      }),
+    };
+  }
+
+  it('persists all rows, matches medications to their schedule, and flags tzAmbiguous entries', async () => {
+    const patients = fakePatientsService();
+    const reference = fakeReferenceService();
+    const observations = fakeRepo();
+    const symptoms = fakeRepo();
+    const medicationEvents = fakeRepo();
+    const adapter = new ManualEntriesAdapter(
+      patients as never,
+      reference as never,
+      observations as never,
+      symptoms as never,
+      medicationEvents as never,
+    );
+
+    const input = JSON.parse(
+      readFileSync(join(__dirname, '../../manual_entries.json'), 'utf-8'),
+    );
+    const report = await adapter.ingest(input);
+
+    expect(patients.getByInternalId).toHaveBeenCalledWith('VTR-00471');
+    expect(report.received).toBe(5 + 4 + 3 + 10);
+    expect(report.persisted).toBe(report.received - report.duplicates);
+    expect(
+      observations.rows.size + symptoms.rows.size + medicationEvents.rows.size,
+    ).toBe(report.persisted);
+    expect(report.warnings.length).toBeGreaterThan(0);
+
+    const inhalerRow = [...medicationEvents.rows.values()].find(
+      (row) =>
+        (row as { medicationName: string }).medicationName === 'Salbutamol',
+    ) as { scheduleId: string | null; quantity: number };
+    expect(inhalerRow.scheduleId).toBe('salbutamol');
+    expect(inhalerRow.quantity).toBe(2);
+  });
+
+  it('leaves scheduleId null rather than guessing when no schedule matches', async () => {
+    const patients = fakePatientsService();
+    const reference = { getMedicationSchedules: jest.fn(async () => []) };
+    const observations = fakeRepo();
+    const symptoms = fakeRepo();
+    const medicationEvents = fakeRepo();
+    const adapter = new ManualEntriesAdapter(
+      patients as never,
+      reference as never,
+      observations as never,
+      symptoms as never,
+      medicationEvents as never,
+    );
+
+    const input = JSON.parse(
+      readFileSync(join(__dirname, '../../manual_entries.json'), 'utf-8'),
+    );
+    await adapter.ingest(input);
+
+    const allUnmatched = [...medicationEvents.rows.values()].every(
+      (row) => (row as { scheduleId: string | null }).scheduleId === null,
+    );
+    expect(allUnmatched).toBe(true);
   });
 });

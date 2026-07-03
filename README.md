@@ -45,6 +45,23 @@ npm run migration:run
 npm run migration:revert
 ```
 
+## Exercise the API
+
+`npm run seed` and `npm run demo` both reset the DB and re-ingest all seven
+sample sources for the demo patient (`VTR-00471`) — safe to run standalone or
+back-to-back in either order.
+
+```bash
+npm run seed   # reset + ingest, minimal confirmation output
+npm run demo   # reset + ingest, then prints the full snapshot + ranked watchList
+```
+
+Or query the running app directly (after `npm run start:dev` and a seed/demo run):
+
+```bash
+curl localhost:3000/patients/VTR-00471/snapshot | jq
+```
+
 ## Tests
 
 ```bash

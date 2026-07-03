@@ -48,6 +48,12 @@ describe('time normalizer', () => {
       '2026-04-08T04:45:00.000Z',
     );
   });
+
+  it('throws on an unparseable timestamp', () => {
+    expect(() => parseToUtc('not-a-date')).toThrow(
+      'Unparseable timestamp: not-a-date',
+    );
+  });
 });
 
 describe('dedupeKey', () => {
