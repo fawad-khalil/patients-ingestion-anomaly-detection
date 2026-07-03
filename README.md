@@ -297,6 +297,17 @@ re-read from a product and business lens.
 
 ### Compromises made (and why they were the right call for a 5-hour budget)
 
+> ⚠️ **Biggest compromise — no authentication or access control.** Every
+> endpoint, including `GET /patients/:id/snapshot`, is currently open: anyone who
+> can reach the service can read any patient's complete record. The system stores
+> and serves PHI with **no protection today**. This was an accepted POC tradeoff —
+> auth is explicitly out of scope in the brief, and the 5-hour budget went to the
+> ingestion and reasoning core — but it is not a detail that can ship. Authentication,
+> authorization with per-patient/per-tenant isolation, transport encryption, and
+> audit logging are the hard gate that **must be closed before this touches real
+> patient data or goes live.**
+
+
 - **Chest X-ray transcription instead of OCR** — proved the image source flows
   end-to-end through the same model and anomaly path without sinking the budget
   into OCR reliability. Deferred behind the adapter interface, not blocked.
@@ -306,9 +317,8 @@ re-read from a product and business lens.
   messy-data correctness (what actually determines whether the system survives
   production input) over horizontal scale, which is a known, bounded follow-on
   (below).
-- **No auth / UI / deployment / LLM** — out of scope per the brief, but PHI
-  handling, audit logging, and per-tenant isolation are flagged as the real
-  production gate, not optional polish.
+- **No UI, deployment, or LLM integration** — out of scope per the brief.
+  (Authentication is the more serious omission — see the security callout above.)
 
 ## Scale — 1 → 10,000 patients
 
