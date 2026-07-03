@@ -15,6 +15,8 @@ import { ProfileAdapter } from './adapters/profile.adapter';
 import { PdfAdapter } from './adapters/pdf.adapter';
 import { PdfParserRegistry } from './pdf/parser-registry';
 import { KauhCbcParser } from './pdf/parsers/kauh-cbc.parser';
+import { SghRenalParser } from './pdf/parsers/sgh-renal.parser';
+import { FakeehEchoParser } from './pdf/parsers/fakeeh-echo.parser';
 
 /**
  * Wires the ingestion spine: the adapter registry, the orchestrator, and the
@@ -40,14 +42,22 @@ import { KauhCbcParser } from './pdf/parsers/kauh-cbc.parser';
     ManualEntriesAdapter,
     AppleHealthAdapter,
     KauhCbcParser,
+    SghRenalParser,
+    FakeehEchoParser,
     {
       provide: PdfParserRegistry,
-      useFactory: (kauhCbc: KauhCbcParser) => {
+      useFactory: (
+        kauhCbc: KauhCbcParser,
+        sghRenal: SghRenalParser,
+        fakeehEcho: FakeehEchoParser,
+      ) => {
         const registry = new PdfParserRegistry();
         registry.register(kauhCbc);
+        registry.register(sghRenal);
+        registry.register(fakeehEcho);
         return registry;
       },
-      inject: [KauhCbcParser],
+      inject: [KauhCbcParser, SghRenalParser, FakeehEchoParser],
     },
     PdfAdapter,
   ],

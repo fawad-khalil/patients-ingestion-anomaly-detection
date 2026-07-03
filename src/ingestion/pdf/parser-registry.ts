@@ -1,15 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import { PdfLayout } from './pdf-text';
 
-/** A quantitative row extracted from a PDF table, with the range as printed on the report. */
+/**
+ * A finding extracted from a PDF: either a quantitative measurement (value +
+ * range, as printed) or a narrative impression (text, no numeric value).
+ * `findingType` defaults to 'measurement' when omitted, so commit-07's
+ * measurement-only parser needs no changes.
+ */
 export interface ParsedPdfFinding {
+  findingType?: 'measurement' | 'finding';
   name: string;
-  valueNumeric: number;
+  valueNumeric: number | null;
   unit: string | null;
-  referenceLow: number;
-  referenceHigh: number;
-  referenceText: string;
-  outOfRange: boolean;
+  referenceLow: number | null;
+  referenceHigh: number | null;
+  referenceText: string | null;
+  outOfRange: boolean | null;
+  /** Narrative text for impression-type findings. */
+  text?: string | null;
+  /** Clinical significance tag where clearly abnormal. */
+  significance?: string | null;
   raw: unknown;
 }
 

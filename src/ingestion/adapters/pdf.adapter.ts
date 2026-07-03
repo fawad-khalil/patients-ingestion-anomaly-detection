@@ -85,16 +85,22 @@ export class PdfAdapter {
       await this.findings.insert({
         documentId: document.id,
         patientId: patient.id,
-        findingType: FindingType.Measurement,
+        findingType:
+          finding.findingType === 'finding'
+            ? FindingType.Finding
+            : FindingType.Measurement,
         name: finding.name,
-        valueNumeric: String(finding.valueNumeric),
+        valueNumeric:
+          finding.valueNumeric === null ? null : String(finding.valueNumeric),
         unit: finding.unit,
-        referenceLow: String(finding.referenceLow),
-        referenceHigh: String(finding.referenceHigh),
+        referenceLow:
+          finding.referenceLow === null ? null : String(finding.referenceLow),
+        referenceHigh:
+          finding.referenceHigh === null ? null : String(finding.referenceHigh),
         referenceText: finding.referenceText,
         outOfRange: finding.outOfRange,
-        significance: null,
-        text: null,
+        significance: finding.significance ?? null,
+        text: finding.text ?? null,
         raw: finding.raw,
       } as unknown as QueryDeepPartialEntity<DocumentFinding>);
       report.persisted += 1;
