@@ -54,4 +54,9 @@ export class ReferenceService {
   ): Promise<MedicationSchedule[]> {
     return this.medications.find({ where: { patientId } });
   }
+
+  /** Reads the patient's diagnosed conditions (e.g. for the snapshot summary). */
+  async getConditions(patientId: string): Promise<Condition[]> {
+    return this.conditions.find({ where: { patientId } });
+  }
 }

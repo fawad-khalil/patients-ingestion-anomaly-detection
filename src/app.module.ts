@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { dataSourceOptions } from './config/data-source';
 import { HealthController } from './health/health.controller';
 import { IngestionModule } from './ingestion/ingestion.module';
+import { SnapshotModule } from './snapshot/snapshot.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { IngestionModule } from './ingestion/ingestion.module';
       useFactory: () => dataSourceOptions,
     }),
     IngestionModule,
+    SnapshotModule,
   ],
   controllers: [HealthController],
 })
