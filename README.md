@@ -191,6 +191,33 @@ a clinician actually reads a chart and avoids alert fatigue.
   patient can resolve it with context the ingestion layer doesn't have. In a
   clinical system, an honest "we're not sure" beats a confident guess.
 
+### Implementation decisions & assumptions
+
+- **Medication-adherence tolerance is a fixed 30 minutes.** A dose is `delayed`
+  rather than `taken` once it is more than 30 minutes off its scheduled time.
+  Some medications are far less forgiving of timing than others, so 30 minutes is
+  a deliberate middle-ground default for a POC. The better long-term answer is a
+  tolerance that can be customised per patient and/or per prescribed item in the
+  Rx — a more advanced feature to plan against real industry need.
+- **`clinicalFindings` surfaces only flagged/actionable findings** — abnormal
+  impressions plus out-of-range measurements — not every finding extracted from
+  the documents. This saves time for the POC; the pipeline already captures the
+  rest (normal labs, benign impressions), so a later revision can include them
+  all and add a filter here to reduce noise on the frontend when a user wants it.
+- **Adherence reports a `missed` array even though the brief's example JSON shows
+  only a `delayed` array per medication.** Classifying doses as taken/delayed/
+  missed but omitting the missed set would hide the most important adherence
+  failure, so we surface `missed` explicitly for full traceability and to avoid a
+  silent gap. The exact shape can be revised once real data is available.
+- **The BP threshold's `critical` tier is `≥ 160/100`.** A standalone BP reading
+  at/above this reads `critical` before correlation absorbs it, but since it gets
+  folded into the correlated acute-hypertensive item anyway, this mainly affects
+  the severity label attached as evidence, not the final ranking.
+- **Resting-HR rise is evidence within the correlated item, not its own line
+  item.** This matches the brief's parenthetical treatment of "rising wearable
+  resting HR + manual BP" as one combined signal. No separate HR line item keeps
+  the watch-list fewer and cleaner, consistent with correlation over count.
+
 ### Clinical-awareness callouts
 
 - **Never coerce empty → 0.** A dropped SpO₂ reading (empty string in the raw
