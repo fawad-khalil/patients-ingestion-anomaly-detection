@@ -64,11 +64,28 @@ export interface ClinicalFindingDto {
   };
 }
 
+/**
+ * A ranked anomaly-engine item (commit 11). Mirrors the pre-scaffolded
+ * `Anomaly` entity's shape as a plain DTO — same convention as
+ * `ClinicalFindingDto` mirroring-but-not-reusing `DocumentFinding`.
+ */
+export interface WatchListItemDto {
+  category:
+    'threshold' | 'adherence' | 'trend' | 'document_finding' | 'correlation';
+  severity: 'critical' | 'high' | 'moderate' | 'info';
+  priorityScore: number;
+  title: string;
+  description: string;
+  effectiveTime: Date;
+  relatedObservationIds: string[];
+  evidence: Record<string, unknown>;
+}
+
 export interface SnapshotDto {
   patient: PatientSummaryDto;
   latestVitals: LatestVitalDto[];
   medicationAdherence: MedicationAdherenceDto;
   symptoms: SymptomDto[];
   clinicalFindings: ClinicalFindingDto[];
-  watchList: unknown[];
+  watchList: WatchListItemDto[];
 }

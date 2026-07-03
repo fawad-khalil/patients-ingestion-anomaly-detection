@@ -59,4 +59,9 @@ export class ReferenceService {
   async getConditions(patientId: string): Promise<Condition[]> {
     return this.conditions.find({ where: { patientId } });
   }
+
+  /** Reads the patient's allergies (e.g. NSAID/asthma safety constraint, catalog C10). */
+  async getAllergies(patientId: string): Promise<Allergy[]> {
+    return this.allergies.find({ where: { patientId } });
+  }
 }

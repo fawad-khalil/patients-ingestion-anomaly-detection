@@ -89,7 +89,11 @@ describe('GET /patients/:id/snapshot (e2e)', () => {
     expect(res.body.medicationAdherence).toBeDefined();
     expect(res.body.symptoms).toBeDefined();
     expect(res.body.clinicalFindings).toBeDefined();
-    expect(res.body.watchList).toEqual([]);
+    // watchList is populated by the anomaly engine (commit 11) — see
+    // test/e2e/anomalies.e2e-spec.ts for the detailed assertions.
+    expect(Array.isArray(res.body.watchList)).toBe(true);
+    expect(res.body.watchList.length).toBeGreaterThan(0);
+    expect(res.body.watchList[0].category).toBe('correlation');
 
     expect(res.body.patient.id).toBe('VTR-00471');
     expect(res.body.patient.age).toBe(55);

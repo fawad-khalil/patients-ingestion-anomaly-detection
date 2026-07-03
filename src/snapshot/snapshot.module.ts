@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PatientsModule } from '../patients/patients.module';
 import { ReferenceModule } from '../reference/reference.module';
+import { AnomaliesModule } from '../anomalies/anomalies.module';
 import { MedicationEvent } from '../reference/entities/medication-event.entity';
 import { ClinicalDocument } from '../timeline/entities/clinical-document.entity';
 import { DocumentFinding } from '../timeline/entities/document-finding.entity';
@@ -21,6 +22,7 @@ import { SnapshotService } from './snapshot.service';
     ]),
     PatientsModule,
     ReferenceModule,
+    AnomaliesModule,
   ],
   controllers: [SnapshotController],
   providers: [SnapshotService],
