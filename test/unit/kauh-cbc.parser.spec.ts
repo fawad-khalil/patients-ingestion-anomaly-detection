@@ -9,7 +9,7 @@ import { ParsedPdfDocument } from '../../src/ingestion/pdf/parser-registry';
 import { PdfAdapter } from '../../src/ingestion/adapters/pdf.adapter';
 import { PdfParserRegistry } from '../../src/ingestion/pdf/parser-registry';
 
-const pdfBuffer = readFileSync(join(__dirname, '../../lab_cbc_kauh.pdf'));
+const pdfBuffer = readFileSync(join(__dirname, '../../data/lab_cbc_kauh.pdf'));
 
 describe('parseKauhCbc', () => {
   let layout: PdfLayout;

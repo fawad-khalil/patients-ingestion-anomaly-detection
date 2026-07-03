@@ -6,7 +6,7 @@ import {
 } from '../../src/ingestion/adapters/apple-health.adapter';
 import { ObservationKind } from '../../src/timeline/entities/observation.entity';
 
-const xml = readFileSync(join(__dirname, '../../wearable_export.xml'), 'utf-8');
+const xml = readFileSync(join(__dirname, '../../data/wearable_export.xml'), 'utf-8');
 
 describe('parseAppleHealthXml', () => {
   const parsed = parseAppleHealthXml(xml);

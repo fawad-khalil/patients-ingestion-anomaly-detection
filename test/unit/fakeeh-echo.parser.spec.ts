@@ -8,7 +8,7 @@ import {
 import { ParsedPdfDocument } from '../../src/ingestion/pdf/parser-registry';
 
 const pdfBuffer = readFileSync(
-  join(__dirname, '../../echocardiogram_fakeeh.pdf'),
+  join(__dirname, '../../data/echocardiogram_fakeeh.pdf'),
 );
 
 describe('parseFakeehEcho', () => {

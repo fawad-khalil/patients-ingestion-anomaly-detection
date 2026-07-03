@@ -8,7 +8,7 @@ import {
 import { ParsedPdfDocument } from '../../src/ingestion/pdf/parser-registry';
 
 const pdfBuffer = readFileSync(
-  join(__dirname, '../../renal_ultrasound_sgh.pdf'),
+  join(__dirname, '../../data/renal_ultrasound_sgh.pdf'),
 );
 
 describe('parseSghRenal', () => {

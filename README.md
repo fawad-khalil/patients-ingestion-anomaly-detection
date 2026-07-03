@@ -100,6 +100,8 @@ src/
   config/      TypeORM data source config
   health/      liveness endpoint
 scripts/       seed.ts, demo.ts — the primary way to exercise the system
+data/          the seven sample sources + transcriptions/ (chest X-ray text)
+docs/          write-up, scale note, and the take-home brief
 ```
 
 See [`docs/WRITEUP.md`](docs/WRITEUP.md) for the architecture write-up and

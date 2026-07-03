@@ -10,7 +10,7 @@ import {
 describe('parseManualEntries', () => {
   const parsed = parseManualEntries(
     JSON.parse(
-      readFileSync(join(__dirname, '../../manual_entries.json'), 'utf-8'),
+      readFileSync(join(__dirname, '../../data/manual_entries.json'), 'utf-8'),
     ),
   );
 
@@ -168,7 +168,7 @@ describe('ManualEntriesAdapter.ingest', () => {
     );
 
     const input = JSON.parse(
-      readFileSync(join(__dirname, '../../manual_entries.json'), 'utf-8'),
+      readFileSync(join(__dirname, '../../data/manual_entries.json'), 'utf-8'),
     );
     const report = await adapter.ingest(input);
 
@@ -203,7 +203,7 @@ describe('ManualEntriesAdapter.ingest', () => {
     );
 
     const input = JSON.parse(
-      readFileSync(join(__dirname, '../../manual_entries.json'), 'utf-8'),
+      readFileSync(join(__dirname, '../../data/manual_entries.json'), 'utf-8'),
     );
     await adapter.ingest(input);
 

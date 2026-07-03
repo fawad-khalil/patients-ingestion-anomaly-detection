@@ -39,28 +39,28 @@ describe('GET /patients/:id/snapshot (e2e)', () => {
     await app
       .get(ProfileAdapter)
       .ingest(
-        JSON.parse(readFileSync(join(ROOT, 'patient_profile.json'), 'utf-8')),
+        JSON.parse(readFileSync(join(ROOT, 'data', 'patient_profile.json'), 'utf-8')),
       );
     await app
       .get(ManualEntriesAdapter)
       .ingest(
-        JSON.parse(readFileSync(join(ROOT, 'manual_entries.json'), 'utf-8')),
+        JSON.parse(readFileSync(join(ROOT, 'data', 'manual_entries.json'), 'utf-8')),
       );
     await app
       .get(AppleHealthAdapter)
-      .ingest(readFileSync(join(ROOT, 'wearable_export.xml'), 'utf-8'));
+      .ingest(readFileSync(join(ROOT, 'data', 'wearable_export.xml'), 'utf-8'));
 
     const pdf = app.get(PdfAdapter);
     await pdf.ingest(
-      readFileSync(join(ROOT, 'lab_cbc_kauh.pdf')),
+      readFileSync(join(ROOT, 'data', 'lab_cbc_kauh.pdf')),
       'lab_cbc_kauh',
     );
     await pdf.ingest(
-      readFileSync(join(ROOT, 'renal_ultrasound_sgh.pdf')),
+      readFileSync(join(ROOT, 'data', 'renal_ultrasound_sgh.pdf')),
       'renal_ultrasound_sgh',
     );
     await pdf.ingest(
-      readFileSync(join(ROOT, 'echocardiogram_fakeeh.pdf')),
+      readFileSync(join(ROOT, 'data', 'echocardiogram_fakeeh.pdf')),
       'echocardiogram_fakeeh',
     );
 

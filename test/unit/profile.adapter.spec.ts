@@ -5,7 +5,7 @@ import { parseProfile } from '../../src/ingestion/adapters/profile.adapter';
 describe('parseProfile', () => {
   const profile = parseProfile(
     JSON.parse(
-      readFileSync(join(__dirname, '../../patient_profile.json'), 'utf-8'),
+      readFileSync(join(__dirname, '../../data/patient_profile.json'), 'utf-8'),
     ),
   );
 
