@@ -13,10 +13,12 @@ import { AppleHealthAdapter } from './adapters/apple-health.adapter';
 import { ManualEntriesAdapter } from './adapters/manual-entries.adapter';
 import { ProfileAdapter } from './adapters/profile.adapter';
 import { PdfAdapter } from './adapters/pdf.adapter';
+import { ImageReportAdapter } from './adapters/image-report.adapter';
 import { PdfParserRegistry } from './pdf/parser-registry';
 import { KauhCbcParser } from './pdf/parsers/kauh-cbc.parser';
 import { SghRenalParser } from './pdf/parsers/sgh-renal.parser';
 import { FakeehEchoParser } from './pdf/parsers/fakeeh-echo.parser';
+import { KauhChestXrayParser } from './pdf/parsers/kauh-chest-xray.parser';
 
 /**
  * Wires the ingestion spine: the adapter registry, the orchestrator, and the
@@ -44,6 +46,7 @@ import { FakeehEchoParser } from './pdf/parsers/fakeeh-echo.parser';
     KauhCbcParser,
     SghRenalParser,
     FakeehEchoParser,
+    KauhChestXrayParser,
     {
       provide: PdfParserRegistry,
       useFactory: (
@@ -60,6 +63,7 @@ import { FakeehEchoParser } from './pdf/parsers/fakeeh-echo.parser';
       inject: [KauhCbcParser, SghRenalParser, FakeehEchoParser],
     },
     PdfAdapter,
+    ImageReportAdapter,
   ],
   exports: [
     AdapterRegistry,
@@ -68,6 +72,7 @@ import { FakeehEchoParser } from './pdf/parsers/fakeeh-echo.parser';
     ManualEntriesAdapter,
     AppleHealthAdapter,
     PdfAdapter,
+    ImageReportAdapter,
   ],
 })
 export class IngestionModule {}
