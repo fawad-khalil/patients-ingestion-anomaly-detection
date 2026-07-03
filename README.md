@@ -317,6 +317,18 @@ re-read from a product and business lens.
   messy-data correctness (what actually determines whether the system survives
   production input) over horizontal scale, which is a known, bounded follow-on
   (below).
+- **Ingestion is manual, one-shot batch — there is no automated trigger.** New
+  data is picked up only by re-running the CLI (`npm run seed` / `npm run demo`),
+  which reads the fixed source files from `data/` and calls each adapter; there is
+  no cron, queue, file watcher, or ingestion endpoint. This was a conscious
+  time tradeoff — within the 5-hour budget the value was in getting ingestion
+  *correct* (unit/timezone normalization, dedup, provenance, idempotent upserts)
+  rather than in the delivery mechanism that feeds it. The design already makes
+  automation a small step: because the `dedupeKey` upsert is idempotent, a queued
+  worker, webhook, or scheduled poller (see [Scale](#scale--1--10000-patients))
+  can call the same `.ingest()` path safely and at-least-once with no new dedup
+  logic. Re-ingesting observations is safe today; a profile refresh still needs
+  the `ReferenceService.replaceForPatient` idempotency fix noted in the tests.
 - **No UI, deployment, or LLM integration** — out of scope per the brief.
   (Authentication is the more serious omission — see the security callout above.)
 
